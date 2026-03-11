@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Loan EMI Calculator</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#eef2ff;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+padding:25px;
+width:320px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+text-align:center;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:8px 0;
+font-size:16px;
+}
+
+button{
+width:95%;
+padding:10px;
+background:#2563eb;
+color:white;
+border:none;
+font-size:16px;
+cursor:pointer;
+border-radius:5px;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Loan EMI Calculator</h2>
+
+<input type="number" id="amount" placeholder="Loan Amount">
+<input type="number" id="rate" placeholder="Interest Rate (%)">
+<input type="number" id="months" placeholder="Loan Months">
+
+<button onclick="calculateEMI()">Calculate EMI</button>
+
+<h3 id="result"></h3>
+
+</div>
+
+<script>
+
+function calculateEMI(){
+
+let P=document.getElementById("amount").value
+let r=document.getElementById("rate").value/12/100
+let n=document.getElementById("months").value
+
+let emi=(P*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1)
+
+document.getElementById("result").innerHTML="Monthly EMI = "+emi.toFixed(2)
+
+}
+
+</script>
+
+</body>
+</html>
